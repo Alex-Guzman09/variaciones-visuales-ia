@@ -1,0 +1,35 @@
+experiment_id: exp_001
+description: "Barrido inicial: baseline vs. más identidad vs. más diversidad"
+model_id: runwayml/stable-diffusion-v1-5
+accelerator: NvidiaTeslaT4   # T4 (sm_75): evita el bug de P100 (sm_60) en la imagen nueva de Kaggle
+num_inference_steps: 25
+num_inputs: 3
+dataset:
+  kaggle_source: "badasstechie/celebahq-resized-256x256"
+
+# Cada 'variant_set' es una hipótesis: un conjunto de 5 presets (= 5 variaciones).
+# El experimento mide diversidad (LPIPS) e identidad (CLIP-I) de cada uno.
+variant_sets:
+  - name: baseline
+    presets:
+      - {strength: 0.45, guidance_scale: 7.0, seed: 11, prompt: "portrait, soft natural lighting, high quality"}
+      - {strength: 0.55, guidance_scale: 7.5, seed: 22, prompt: "portrait, warm golden hour lighting, high quality"}
+      - {strength: 0.60, guidance_scale: 7.5, seed: 33, prompt: "portrait, cool cinematic blue lighting, high quality"}
+      - {strength: 0.70, guidance_scale: 8.0, seed: 44, prompt: "portrait, artistic painterly style, high quality"}
+      - {strength: 0.75, guidance_scale: 8.5, seed: 55, prompt: "portrait, dramatic studio lighting, high quality"}
+
+  - name: mas_identidad
+    presets:
+      - {strength: 0.35, guidance_scale: 7.0, seed: 11, prompt: "portrait, soft natural lighting"}
+      - {strength: 0.40, guidance_scale: 7.0, seed: 22, prompt: "portrait, warm lighting"}
+      - {strength: 0.45, guidance_scale: 7.5, seed: 33, prompt: "portrait, cool lighting"}
+      - {strength: 0.50, guidance_scale: 7.5, seed: 44, prompt: "portrait, studio lighting"}
+      - {strength: 0.55, guidance_scale: 8.0, seed: 55, prompt: "portrait, cinematic lighting"}
+
+  - name: mas_diversidad
+    presets:
+      - {strength: 0.60, guidance_scale: 8.0, seed: 11, prompt: "portrait, neon cyberpunk lighting"}
+      - {strength: 0.70, guidance_scale: 8.5, seed: 22, prompt: "portrait, oil painting style"}
+      - {strength: 0.75, guidance_scale: 9.0, seed: 33, prompt: "portrait, black and white film noir"}
+      - {strength: 0.80, guidance_scale: 8.5, seed: 44, prompt: "portrait, vibrant pop art style"}
+      - {strength: 0.85, guidance_scale: 9.0, seed: 55, prompt: "portrait, dramatic sunset backlight"}

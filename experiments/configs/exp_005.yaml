@@ -1,0 +1,25 @@
+experiment_id: exp_005
+description: "Evaluación final robusta sobre 10 rostros: baseline (exp_001) vs configuración final (estilo_s055), con las tres métricas (diversidad LPIPS, identidad CLIP-I, adherencia al estilo CLIP-T)."
+model_id: runwayml/stable-diffusion-v1-5
+accelerator: NvidiaTeslaT4
+num_inference_steps: 25
+num_inputs: 10
+dataset:
+  kaggle_source: "badasstechie/celebahq-resized-256x256"
+
+variant_sets:
+  - name: baseline
+    presets:
+      - {strength: 0.45, guidance_scale: 7.0, seed: 11, prompt: "portrait, soft natural lighting, high quality"}
+      - {strength: 0.55, guidance_scale: 7.5, seed: 22, prompt: "portrait, warm golden hour lighting, high quality"}
+      - {strength: 0.60, guidance_scale: 7.5, seed: 33, prompt: "portrait, cool cinematic blue lighting, high quality"}
+      - {strength: 0.70, guidance_scale: 8.0, seed: 44, prompt: "portrait, artistic painterly style, high quality"}
+      - {strength: 0.75, guidance_scale: 8.5, seed: 55, prompt: "portrait, dramatic high-contrast studio lighting, high quality"}
+
+  - name: estilo_s055_final
+    presets:
+      - {strength: 0.55, guidance_scale: 7.5, seed: 11, prompt: "portrait photo, natural daylight, realistic"}
+      - {strength: 0.55, guidance_scale: 7.5, seed: 22, prompt: "portrait, warm cinematic film look, bokeh"}
+      - {strength: 0.55, guidance_scale: 7.5, seed: 33, prompt: "portrait, classic black and white photography, high contrast"}
+      - {strength: 0.55, guidance_scale: 7.5, seed: 44, prompt: "portrait, soft watercolor painting style"}
+      - {strength: 0.55, guidance_scale: 7.5, seed: 55, prompt: "portrait, vivid golden sunset backlight, colorful"}

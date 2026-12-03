@@ -1,0 +1,45 @@
+# ============================================================================
+# Dependencias del proyecto — Sistema Generativo Interactivo
+# ----------------------------------------------------------------------------
+# Nota: en Kaggle, torch/torchvision y muchas libs ya vienen preinstaladas.
+# Este archivo sirve para desarrollo local (interfaz, agente, evaluación) y
+# como documentación reproducible. Versiones laxas a propósito.
+# ============================================================================
+
+# --- Núcleo de difusión (módulo generativo) -------------------------------
+diffusers>=0.27
+transformers>=4.40
+accelerate>=0.29
+safetensors>=0.4
+controlnet-aux>=0.0.7        # preprocesadores para ControlNet (canny, etc.)
+
+# --- Deep learning backend ------------------------------------------------
+# torch/torchvision: instalar según plataforma. En Kaggle ya están.
+# Local CPU:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch>=2.1
+torchvision>=0.16
+
+# --- Interfaz (interacción humano-IA) -------------------------------------
+gradio>=4.0
+
+# --- Agente LLM (explicación) — gratis -----------------------------------
+google-generativeai>=0.5     # Gemini (free tier) — opción principal
+groq>=0.9                    # Groq/Llama (free tier) — respaldo
+
+# --- Evaluación (métricas) ------------------------------------------------
+lpips>=0.1.4                 # diversidad perceptual
+torch-fidelity>=0.3.0        # FID
+open_clip_torch>=2.24        # CLIP-score (adherencia) y CLIP-I (identidad)
+scikit-image>=0.22
+
+# --- Infra / automatización Kaggle ----------------------------------------
+kaggle>=1.6                  # API para enviar/monitorear/traer experimentos
+
+# --- Utilidades -----------------------------------------------------------
+pillow>=10.0
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+python-dotenv>=1.0
+pyyaml>=6.0
+tqdm>=4.66

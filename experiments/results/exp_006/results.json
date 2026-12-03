@@ -1,0 +1,45 @@
+{
+  "experiment_id": "exp_006",
+  "source": "Google Colab (GPU T4), notebooks/eval_arcface.ipynb",
+  "num_inputs": 100,
+  "model_id": "runwayml/stable-diffusion-v1-5",
+  "controlnet": false,
+  "num_inference_steps": 25,
+  "note": "Evaluacion robusta sobre 100 rostros de CelebA-HQ con IC del 95% y prueba pareada de Wilcoxon. Incluye identidad facial (ArcFace/facenet) ademas de LPIPS/CLIP-I/CLIP-T.",
+  "variant_sets": [
+    {
+      "name": "baseline",
+      "aggregate": {
+        "mean_diversity_lpips": 0.3055,
+        "ic95_diversity_lpips": 0.0089,
+        "mean_identity_clip_i": 0.6008,
+        "ic95_identity_clip_i": 0.0136,
+        "mean_identity_arcface": 0.3726,
+        "ic95_identity_arcface": 0.0206,
+        "mean_adherence_clip_t": 0.2385,
+        "ic95_adherence_clip_t": 0.0044
+      }
+    },
+    {
+      "name": "estilo_s055_final",
+      "aggregate": {
+        "mean_diversity_lpips": 0.2692,
+        "ic95_diversity_lpips": 0.0082,
+        "mean_identity_clip_i": 0.6779,
+        "ic95_identity_clip_i": 0.0134,
+        "mean_identity_arcface": 0.4556,
+        "ic95_identity_arcface": 0.0195,
+        "mean_adherence_clip_t": 0.2098,
+        "ic95_adherence_clip_t": 0.0062
+      }
+    }
+  ],
+  "paired_test": {
+    "method": "Wilcoxon signed-rank (dos colas)",
+    "n_pares": 100,
+    "diversity_lpips_p": "<0.001",
+    "identity_clip_i_p": "<0.001",
+    "identity_arcface_p": "<0.001",
+    "adherence_clip_t_p": "<0.001"
+  }
+}

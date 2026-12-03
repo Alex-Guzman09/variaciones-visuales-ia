@@ -1,0 +1,80 @@
+{
+  "experiment_id": "exp_002",
+  "gpu": "Tesla T4",
+  "model_id": "runwayml/stable-diffusion-v1-5",
+  "num_inference_steps": 25,
+  "variant_sets": [
+    {
+      "name": "s040_promptdiv",
+      "aggregate": {
+        "mean_diversity_lpips": 0.2101,
+        "mean_identity_clip_i": 0.7672
+      },
+      "per_input": [
+        {
+          "input": "00000.jpg",
+          "diversity_lpips": 0.2071,
+          "identity_clip_i": 0.7624
+        },
+        {
+          "input": "00001.jpg",
+          "diversity_lpips": 0.2139,
+          "identity_clip_i": 0.7694
+        },
+        {
+          "input": "00002.jpg",
+          "diversity_lpips": 0.2093,
+          "identity_clip_i": 0.7699
+        }
+      ]
+    },
+    {
+      "name": "s050_promptdiv",
+      "aggregate": {
+        "mean_diversity_lpips": 0.2508,
+        "mean_identity_clip_i": 0.7085
+      },
+      "per_input": [
+        {
+          "input": "00000.jpg",
+          "diversity_lpips": 0.2531,
+          "identity_clip_i": 0.6635
+        },
+        {
+          "input": "00001.jpg",
+          "diversity_lpips": 0.2588,
+          "identity_clip_i": 0.7051
+        },
+        {
+          "input": "00002.jpg",
+          "diversity_lpips": 0.2404,
+          "identity_clip_i": 0.7569
+        }
+      ]
+    },
+    {
+      "name": "s055_promptdiv",
+      "aggregate": {
+        "mean_diversity_lpips": 0.2708,
+        "mean_identity_clip_i": 0.6562
+      },
+      "per_input": [
+        {
+          "input": "00000.jpg",
+          "diversity_lpips": 0.2709,
+          "identity_clip_i": 0.5991
+        },
+        {
+          "input": "00001.jpg",
+          "diversity_lpips": 0.2768,
+          "identity_clip_i": 0.6408
+        },
+        {
+          "input": "00002.jpg",
+          "diversity_lpips": 0.2648,
+          "identity_clip_i": 0.7286
+        }
+      ]
+    }
+  ]
+}

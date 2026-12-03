@@ -1,0 +1,53 @@
+# ─── Secretos / credenciales (NUNCA versionar) ───────────────────────────
+.env
+.env.*
+!.env.example
+kaggle.json
+**/kaggle.json
+*.key
+secrets/
+
+# ─── Kaggle (carpeta de build generada por kaggle_submit.py) ─────────────
+kaggle/build/
+
+# ─── Python ──────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# ─── Datos y pesos de modelos (pesados, se descargan/regeneran) ──────────
+data/*
+!data/.gitkeep
+*.ckpt
+*.safetensors
+*.pt
+*.pth
+models/
+
+# ─── Salidas pesadas de experimentos (las métricas SÍ se versionan) ──────
+experiments/results/**/*.png
+experiments/results/**/*.jpg
+experiments/results/**/*.jpeg
+!experiments/results/.gitkeep
+outputs/
+outputs_test/
+*.log
+
+# ─── Sistema operativo ───────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ─── LaTeX build artifacts ────────────────────────────────────────────
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz

@@ -1,0 +1,35 @@
+experiment_id: exp_002
+description: "Frontera diversidad/identidad: misma variedad de prompts, barrido de strength (0.40/0.50/0.55) para hallar el punto de equilibrio. Hipótesis: la diversidad viene de prompts variados a strength moderado, preservando identidad."
+model_id: runwayml/stable-diffusion-v1-5
+accelerator: NvidiaTeslaT4
+num_inference_steps: 25
+num_inputs: 3
+dataset:
+  kaggle_source: "badasstechie/celebahq-resized-256x256"
+
+# Los 3 variant_sets comparten los MISMOS 5 prompts variados y seeds; solo cambia el strength.
+# Así aislamos el efecto del strength sobre el equilibrio diversidad↔identidad.
+variant_sets:
+  - name: s040_promptdiv
+    presets:
+      - {strength: 0.40, guidance_scale: 7.5, seed: 11, prompt: "portrait, soft natural daylight"}
+      - {strength: 0.40, guidance_scale: 7.5, seed: 22, prompt: "portrait, warm golden hour lighting"}
+      - {strength: 0.40, guidance_scale: 7.5, seed: 33, prompt: "portrait, cool blue cinematic lighting"}
+      - {strength: 0.40, guidance_scale: 7.5, seed: 44, prompt: "portrait, soft studio black and white photo"}
+      - {strength: 0.40, guidance_scale: 7.5, seed: 55, prompt: "portrait, dramatic side lighting, moody"}
+
+  - name: s050_promptdiv
+    presets:
+      - {strength: 0.50, guidance_scale: 7.5, seed: 11, prompt: "portrait, soft natural daylight"}
+      - {strength: 0.50, guidance_scale: 7.5, seed: 22, prompt: "portrait, warm golden hour lighting"}
+      - {strength: 0.50, guidance_scale: 7.5, seed: 33, prompt: "portrait, cool blue cinematic lighting"}
+      - {strength: 0.50, guidance_scale: 7.5, seed: 44, prompt: "portrait, soft studio black and white photo"}
+      - {strength: 0.50, guidance_scale: 7.5, seed: 55, prompt: "portrait, dramatic side lighting, moody"}
+
+  - name: s055_promptdiv
+    presets:
+      - {strength: 0.55, guidance_scale: 7.5, seed: 11, prompt: "portrait, soft natural daylight"}
+      - {strength: 0.55, guidance_scale: 7.5, seed: 22, prompt: "portrait, warm golden hour lighting"}
+      - {strength: 0.55, guidance_scale: 7.5, seed: 33, prompt: "portrait, cool blue cinematic lighting"}
+      - {strength: 0.55, guidance_scale: 7.5, seed: 44, prompt: "portrait, soft studio black and white photo"}
+      - {strength: 0.55, guidance_scale: 7.5, seed: 55, prompt: "portrait, dramatic side lighting, moody"}

@@ -1,0 +1,41 @@
+experiment_id: exp_004
+description: "ControlNet (Canny) sobre img2img: fija la estructura del rostro para permitir mayor strength/diversidad sin perder identidad. Compara fuerza de control (0.8/1.0) y strength (0.6/0.7) con los mismos 5 estilos. Comparar contra exp_003 (sin ControlNet)."
+model_id: runwayml/stable-diffusion-v1-5
+accelerator: NvidiaTeslaT4
+num_inference_steps: 25
+num_inputs: 3
+dataset:
+  kaggle_source: "badasstechie/celebahq-resized-256x256"
+
+controlnet:
+  enabled: true
+  model: "lllyasviel/sd-controlnet-canny"
+  conditioning_scale: 0.8   # valor por defecto; cada variant_set puede sobreescribirlo
+
+variant_sets:
+  - name: cn_cs08_s06
+    conditioning_scale: 0.8
+    presets:
+      - {strength: 0.60, guidance_scale: 7.5, seed: 11, prompt: "portrait photo, natural daylight, realistic"}
+      - {strength: 0.60, guidance_scale: 7.5, seed: 22, prompt: "portrait, warm cinematic film look, bokeh"}
+      - {strength: 0.60, guidance_scale: 7.5, seed: 33, prompt: "portrait, classic black and white photography, high contrast"}
+      - {strength: 0.60, guidance_scale: 7.5, seed: 44, prompt: "portrait, soft watercolor painting style"}
+      - {strength: 0.60, guidance_scale: 7.5, seed: 55, prompt: "portrait, vivid golden sunset backlight, colorful"}
+
+  - name: cn_cs10_s06
+    conditioning_scale: 1.0
+    presets:
+      - {strength: 0.60, guidance_scale: 7.5, seed: 11, prompt: "portrait photo, natural daylight, realistic"}
+      - {strength: 0.60, guidance_scale: 7.5, seed: 22, prompt: "portrait, warm cinematic film look, bokeh"}
+      - {strength: 0.60, guidance_scale: 7.5, seed: 33, prompt: "portrait, classic black and white photography, high contrast"}
+      - {strength: 0.60, guidance_scale: 7.5, seed: 44, prompt: "portrait, soft watercolor painting style"}
+      - {strength: 0.60, guidance_scale: 7.5, seed: 55, prompt: "portrait, vivid golden sunset backlight, colorful"}
+
+  - name: cn_cs10_s07
+    conditioning_scale: 1.0
+    presets:
+      - {strength: 0.70, guidance_scale: 7.5, seed: 11, prompt: "portrait photo, natural daylight, realistic"}
+      - {strength: 0.70, guidance_scale: 7.5, seed: 22, prompt: "portrait, warm cinematic film look, bokeh"}
+      - {strength: 0.70, guidance_scale: 7.5, seed: 33, prompt: "portrait, classic black and white photography, high contrast"}
+      - {strength: 0.70, guidance_scale: 7.5, seed: 44, prompt: "portrait, soft watercolor painting style"}
+      - {strength: 0.70, guidance_scale: 7.5, seed: 55, prompt: "portrait, vivid golden sunset backlight, colorful"}

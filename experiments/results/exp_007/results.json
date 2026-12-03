@@ -1,0 +1,16 @@
+{
+  "experiment_id": "exp_007",
+  "source": "Google Colab (GPU T4), notebooks/eval_agente_nli.ipynb",
+  "n_casos": 150,
+  "descripcion": "Fidelidad del agente de explicacion sobre 150 casos reproducibles (seed fija). Por cada caso compara el resumen real del agente (Groq llama-3.3-70b) contra un control que inventa un motivo por variacion. Metricas: coincidencia exacta de decisiones aceptadas/rechazadas + entailment NLI por oracion (microsoft/deberta-large-mnli, estilo SummaC / Maynez et al. 2020).",
+  "metricas": {
+    "decisiones_ok_rate": 1.0,
+    "decisiones_errores": 0,
+    "decisiones_error_cota_sup_95": 0.0198,
+    "nli_fiel_media": 0.827,
+    "nli_fiel_ic95": 0.0254,
+    "nli_alucinado_media": 0.2695,
+    "nli_alucinado_ic95": 0.0087,
+    "brecha_fiel_menos_alucinado": 0.5575
+  }
+}

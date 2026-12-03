@@ -1,0 +1,149 @@
+{
+  "experiment_id": "exp_005",
+  "gpu": "Tesla T4",
+  "model_id": "runwayml/stable-diffusion-v1-5",
+  "controlnet": false,
+  "num_inference_steps": 25,
+  "variant_sets": [
+    {
+      "name": "baseline",
+      "aggregate": {
+        "mean_diversity_lpips": 0.3128,
+        "mean_identity_clip_i": 0.63,
+        "mean_adherence_clip_t": 0.2404
+      },
+      "per_input": [
+        {
+          "input": "00000.jpg",
+          "diversity_lpips": 0.3277,
+          "identity_clip_i": 0.6184,
+          "adherence_clip_t": 0.2169
+        },
+        {
+          "input": "00001.jpg",
+          "diversity_lpips": 0.3479,
+          "identity_clip_i": 0.4086,
+          "adherence_clip_t": 0.2335
+        },
+        {
+          "input": "00002.jpg",
+          "diversity_lpips": 0.3154,
+          "identity_clip_i": 0.6554,
+          "adherence_clip_t": 0.2677
+        },
+        {
+          "input": "00003.jpg",
+          "diversity_lpips": 0.3382,
+          "identity_clip_i": 0.6606,
+          "adherence_clip_t": 0.2545
+        },
+        {
+          "input": "00004.jpg",
+          "diversity_lpips": 0.2519,
+          "identity_clip_i": 0.7143,
+          "adherence_clip_t": 0.2485
+        },
+        {
+          "input": "00005.jpg",
+          "diversity_lpips": 0.3173,
+          "identity_clip_i": 0.6738,
+          "adherence_clip_t": 0.2203
+        },
+        {
+          "input": "00006.jpg",
+          "diversity_lpips": 0.2781,
+          "identity_clip_i": 0.6965,
+          "adherence_clip_t": 0.2352
+        },
+        {
+          "input": "00007.jpg",
+          "diversity_lpips": 0.2637,
+          "identity_clip_i": 0.7021,
+          "adherence_clip_t": 0.2645
+        },
+        {
+          "input": "00008.jpg",
+          "diversity_lpips": 0.3176,
+          "identity_clip_i": 0.5945,
+          "adherence_clip_t": 0.2572
+        },
+        {
+          "input": "00009.jpg",
+          "diversity_lpips": 0.3707,
+          "identity_clip_i": 0.5762,
+          "adherence_clip_t": 0.2058
+        }
+      ]
+    },
+    {
+      "name": "estilo_s055_final",
+      "aggregate": {
+        "mean_diversity_lpips": 0.2782,
+        "mean_identity_clip_i": 0.6805,
+        "mean_adherence_clip_t": 0.2111
+      },
+      "per_input": [
+        {
+          "input": "00000.jpg",
+          "diversity_lpips": 0.2829,
+          "identity_clip_i": 0.6221,
+          "adherence_clip_t": 0.1844
+        },
+        {
+          "input": "00001.jpg",
+          "diversity_lpips": 0.311,
+          "identity_clip_i": 0.5819,
+          "adherence_clip_t": 0.204
+        },
+        {
+          "input": "00002.jpg",
+          "diversity_lpips": 0.292,
+          "identity_clip_i": 0.7058,
+          "adherence_clip_t": 0.2275
+        },
+        {
+          "input": "00003.jpg",
+          "diversity_lpips": 0.3194,
+          "identity_clip_i": 0.7426,
+          "adherence_clip_t": 0.2248
+        },
+        {
+          "input": "00004.jpg",
+          "diversity_lpips": 0.2391,
+          "identity_clip_i": 0.6859,
+          "adherence_clip_t": 0.2031
+        },
+        {
+          "input": "00005.jpg",
+          "diversity_lpips": 0.28,
+          "identity_clip_i": 0.6872,
+          "adherence_clip_t": 0.1795
+        },
+        {
+          "input": "00006.jpg",
+          "diversity_lpips": 0.2474,
+          "identity_clip_i": 0.7418,
+          "adherence_clip_t": 0.2035
+        },
+        {
+          "input": "00007.jpg",
+          "diversity_lpips": 0.2159,
+          "identity_clip_i": 0.7887,
+          "adherence_clip_t": 0.2333
+        },
+        {
+          "input": "00008.jpg",
+          "diversity_lpips": 0.2785,
+          "identity_clip_i": 0.6199,
+          "adherence_clip_t": 0.255
+        },
+        {
+          "input": "00009.jpg",
+          "diversity_lpips": 0.3154,
+          "identity_clip_i": 0.6293,
+          "adherence_clip_t": 0.196
+        }
+      ]
+    }
+  ]
+}

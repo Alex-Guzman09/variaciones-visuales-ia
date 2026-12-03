@@ -1,0 +1,33 @@
+experiment_id: exp_003
+description: "Empujar la frontera: prompts con MAYOR variedad de estilo (foto, cine, B&N, acuarela, sunset) a strength moderado (0.45/0.50/0.55). Hipótesis: más variedad de estilo sube la diversidad manteniendo identidad >= 0.6, mejorando el equilibrio de exp_002."
+model_id: runwayml/stable-diffusion-v1-5
+accelerator: NvidiaTeslaT4
+num_inference_steps: 25
+num_inputs: 3
+dataset:
+  kaggle_source: "badasstechie/celebahq-resized-256x256"
+
+variant_sets:
+  - name: estilo_s045
+    presets:
+      - {strength: 0.45, guidance_scale: 7.5, seed: 11, prompt: "portrait photo, natural daylight, realistic"}
+      - {strength: 0.45, guidance_scale: 7.5, seed: 22, prompt: "portrait, warm cinematic film look, bokeh"}
+      - {strength: 0.45, guidance_scale: 7.5, seed: 33, prompt: "portrait, classic black and white photography, high contrast"}
+      - {strength: 0.45, guidance_scale: 7.5, seed: 44, prompt: "portrait, soft watercolor painting style"}
+      - {strength: 0.45, guidance_scale: 7.5, seed: 55, prompt: "portrait, vivid golden sunset backlight, colorful"}
+
+  - name: estilo_s050
+    presets:
+      - {strength: 0.50, guidance_scale: 7.5, seed: 11, prompt: "portrait photo, natural daylight, realistic"}
+      - {strength: 0.50, guidance_scale: 7.5, seed: 22, prompt: "portrait, warm cinematic film look, bokeh"}
+      - {strength: 0.50, guidance_scale: 7.5, seed: 33, prompt: "portrait, classic black and white photography, high contrast"}
+      - {strength: 0.50, guidance_scale: 7.5, seed: 44, prompt: "portrait, soft watercolor painting style"}
+      - {strength: 0.50, guidance_scale: 7.5, seed: 55, prompt: "portrait, vivid golden sunset backlight, colorful"}
+
+  - name: estilo_s055
+    presets:
+      - {strength: 0.55, guidance_scale: 7.5, seed: 11, prompt: "portrait photo, natural daylight, realistic"}
+      - {strength: 0.55, guidance_scale: 7.5, seed: 22, prompt: "portrait, warm cinematic film look, bokeh"}
+      - {strength: 0.55, guidance_scale: 7.5, seed: 33, prompt: "portrait, classic black and white photography, high contrast"}
+      - {strength: 0.55, guidance_scale: 7.5, seed: 44, prompt: "portrait, soft watercolor painting style"}
+      - {strength: 0.55, guidance_scale: 7.5, seed: 55, prompt: "portrait, vivid golden sunset backlight, colorful"}
